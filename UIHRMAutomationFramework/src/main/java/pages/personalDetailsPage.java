@@ -57,6 +57,7 @@ public class personalDetailsPage extends BasePage
 	
 	public void clickSave()
 	{
+		waitForFormLoader();
 		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".oxd-loading-spinner")));
 		JavascriptExecutor js = (JavascriptExecutor) driver;
 		js.executeScript(
@@ -91,10 +92,20 @@ public class personalDetailsPage extends BasePage
 	public String checkMandatoryForFirstName()
 	{
 		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".oxd-loading-spinner")));
-		wait.until(ExpectedConditions.visibilityOf(empFirstName));
-		empFirstName.click();
-		empFirstName.sendKeys(Keys.CONTROL, "a");
-		empFirstName.sendKeys(Keys.BACK_SPACE);
+		//wait.until(ExpectedConditions.visibilityOf(empFirstName));
+		 By firstNameLocator = By.xpath("//input[@name='firstName']");
+
+		    // Wait until First Name field is visible
+		    WebElement firstName = wait.until(
+		        ExpectedConditions.visibilityOfElementLocated(firstNameLocator)
+		    );
+		    firstName.click();
+		    firstName.sendKeys(Keys.CONTROL, "a");
+		    firstName.sendKeys(Keys.BACK_SPACE);
+		    wait.until(
+		            ExpectedConditions.visibilityOf(firstNameMandatoryText)
+		        );
+
 		return firstNameMandatoryText.getText();		
 	}
 	

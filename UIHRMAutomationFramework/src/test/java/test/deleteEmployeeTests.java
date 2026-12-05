@@ -19,7 +19,7 @@ import pages.loginPage;
 @TestDataSheet(sheetName = "DeleteEmployee",  model=DeleteData.class)
 public class deleteEmployeeTests extends BaseTest
 {
-	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"smoke", "regression"})
+	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"regression"})
 	public void TC32_VerifyThatAnExistingEmployeeCanBeDeletedSuccessfullyFromTheEmployeeList(DeleteData data) 
 	{	
 		loginPage login = new loginPage(driver);
@@ -38,7 +38,7 @@ public class deleteEmployeeTests extends BaseTest
 		pim.validateDeleteConfirmationPopup();		
 	}
 	
-	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"smoke", "regression"})
+	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"regression"})
 	public void TC33_VerifyThatAConfirmationPopupIsDisplayedWithAppropriateInformationBeforeDeletingAnEmployee(DeleteData data)
 	{
 		loginPage login = new loginPage(driver);
@@ -105,7 +105,7 @@ public class deleteEmployeeTests extends BaseTest
 		Assert.assertEquals(UIConstants.DELETE_SUCCESS_MESSAGE, pim.verifySuccessfullyDeletedMessage());
 	}
 	
-	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"smoke", "regression"})
+	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"regression"})
 	public void TC36_VerifyThatTheDeletedEmployeeIsNoLongerPresentInTheEmployeeList(DeleteData data)
 	{
 		loginPage login = new loginPage(driver);
@@ -131,7 +131,7 @@ public class deleteEmployeeTests extends BaseTest
 		Assert.assertEquals(pim.getNoRecordsFound(),UIConstants.PIM_PAGE_NO_RECORD_FOUND);
 	}
 	
-	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"smoke", "regression"})
+	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"regression"})
 	public void TC37_VerifyThatADeletedEmployeeCannotBeRetrievedThroughEmployeeSearch(DeleteData data)
 	{
 		loginPage login = new loginPage(driver);

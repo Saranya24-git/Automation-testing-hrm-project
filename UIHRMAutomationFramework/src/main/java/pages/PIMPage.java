@@ -92,6 +92,7 @@ public class PIMPage extends BasePage
 	
 	public String verifyPIM()
 	{
+		waitForFormLoader();
 		return pimText.getText();
 		
 	}
@@ -175,6 +176,7 @@ public class PIMPage extends BasePage
 	public List<WebElement> checkEmployeeTableData()
 	{
 		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".oxd-loading-spinner")));
+		waitForFormLoader();
 		return tableRows;
 	}
 	

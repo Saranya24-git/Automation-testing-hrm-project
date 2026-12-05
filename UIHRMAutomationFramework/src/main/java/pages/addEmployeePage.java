@@ -73,6 +73,7 @@ public class addEmployeePage extends BasePage
 	
 	public void clickSaveButton()
 	{
+		waitForFormLoader();
 		JavascriptExecutor js = (JavascriptExecutor) driver;
 		js.executeScript("arguments[0].scrollIntoView();", saveButton);	
 		wait.until(ExpectedConditions.visibilityOf(saveButton));

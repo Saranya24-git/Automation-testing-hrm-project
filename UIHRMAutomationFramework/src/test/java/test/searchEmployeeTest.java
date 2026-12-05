@@ -62,7 +62,7 @@ public class searchEmployeeTest extends BaseTest
 		Assert.assertEquals(pim.checkEmployeeIDTable(),data.getEmpID());		
 	}
 	
-	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"smoke", "regression"})
+	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"regression"})
 	public void TC17_SearchEmployeeByStatus(SearchEmployeeData data)
 	{
 		loginPage login = new loginPage(driver);
@@ -97,7 +97,7 @@ public class searchEmployeeTest extends BaseTest
 		Assert.assertEquals(jobtitle, data.getJobTitle());
 	}
 	
-	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"smoke", "regression"})
+	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"regression"})
 	public void TC19_SearchByEmployeeSupervisorName(SearchEmployeeData data)
 	{
 		loginPage login = new loginPage(driver);
@@ -115,7 +115,7 @@ public class searchEmployeeTest extends BaseTest
 		Assert.assertEquals(supervisorname.trim().replaceAll("\\s+", " "), data.getSupervisorName().trim().replaceAll("\\s+", " "));
 	}
 	
-	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"regression"})
+	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"smoke","regression"})
 	public void TC20_SearchByMultipleFilters(SearchEmployeeData data)
 	{
 		loginPage login = new loginPage(driver);
