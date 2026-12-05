@@ -170,7 +170,7 @@ public class deleteEmployeeTests extends BaseTest
 		Assert.assertEquals(pim.getNoRecordsFound(),UIConstants.PIM_PAGE_NO_RECORD_FOUND);
 	}
 	
-	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"smoke", "regression"})
+	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"regression"})
 	public void TC39_VerifyThatTheEmployeeCountDecreasesByOneAfterDeletingAnEmployee(DeleteData data)
 	{
 		loginPage login = new loginPage(driver);

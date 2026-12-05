@@ -128,6 +128,7 @@ public class PIMPage extends BasePage
 	
 	public String checkEmployeeNameTable()
 	{
+		wait.until(ExpectedConditions.visibilityOf(tableEmployeeName));
 		return tableEmployeeName.getText();
 	}
 	
@@ -193,11 +194,17 @@ public class PIMPage extends BasePage
 	
 	public void searchByEmployeeSupervisorName(String supervisorname)
 	{
-		empSupervisorNameField.sendKeys(supervisorname);
+		  String normalizedName = supervisorname.trim()
+		            .replaceAll("\\s+", " ");
+
+		empSupervisorNameField.sendKeys(normalizedName);
 		WebElement option = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(
-				"//div[@role='listbox']//span[text()='" +
-						 supervisorname +
-						 "']")));		
+				"//div[@role='listbox']//span[normalize-space(.)='" +
+						normalizedName +
+						 "']")));
+		wait.until(
+		        ExpectedConditions.elementToBeClickable(option)
+		    );
 		option.click();		
 	}
 	
@@ -393,7 +400,8 @@ public class PIMPage extends BasePage
 	
 	public int getTotalRecordsCount(int expectedCount) {
 
-	    By recordsCount = By.xpath(
+		resetButton.click();
+		    By recordsCount = By.xpath(
 	        "//span[contains(.,'Records Found')]"
 	    );
 
@@ -416,8 +424,8 @@ public class PIMPage extends BasePage
 	            }
 
 	            int actualCount = Integer.parseInt(numberText);
-
-	            return actualCount == expectedCount ? text : null;
+	            
+	           return actualCount == expectedCount ? text : null;
 
 	        }
 	        catch (NoSuchElementException |
