@@ -47,7 +47,9 @@ public class personalDetailsPage extends BasePage
 	public void updateFirstName(String firstname)
 	{
 		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".oxd-loading-spinner")));
-		wait.until(ExpectedConditions.visibilityOf(empFirstName));
+		waitForFormLoader();
+		By firstNameLocator = By.xpath("//input[@name='firstName']");
+		WebElement empFirstName=wait.until(ExpectedConditions.visibilityOfElementLocated(firstNameLocator));
 		empFirstName.click();
 		empFirstName.sendKeys(Keys.CONTROL, "a");
 		empFirstName.sendKeys(Keys.BACK_SPACE);

@@ -104,6 +104,8 @@ public class PIMPage extends BasePage
 	
 	public String validateEmployeeName()
 	{
+		waitForFormLoader();
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".oxd-loading-spinner")));
 		wait.until(ExpectedConditions.urlContains("viewPersonalDetails"));
 		wait.until(driver ->
         !employeeNameText.getText().trim().isEmpty());
@@ -128,7 +130,8 @@ public class PIMPage extends BasePage
 	
 	public String checkEmployeeNameTable()
 	{
-		wait.until(ExpectedConditions.visibilityOf(tableEmployeeName));
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".oxd-loading-spinner")));
+		wait.until(ExpectedConditions.visibilityOfAllElements(tableRows));
 		return tableEmployeeName.getText();
 	}
 	
