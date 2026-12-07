@@ -21,7 +21,7 @@ import pages.loginPage;
 
 public class searchEmployeeTest extends BaseTest
 {
-	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"smoke", "regression"})
+	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"regression"})
 	public void TC15_SearchEmployeeByName(SearchEmployeeData data)
 	{
 		loginPage login = new loginPage(driver);

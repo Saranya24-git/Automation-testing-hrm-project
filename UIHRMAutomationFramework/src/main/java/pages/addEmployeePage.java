@@ -2,6 +2,7 @@ package pages;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
@@ -73,11 +74,19 @@ public class addEmployeePage extends BasePage
 	
 	public void clickSaveButton()
 	{
-		waitForFormLoader();
+		/*waitForFormLoader();
 		JavascriptExecutor js = (JavascriptExecutor) driver;
 		js.executeScript("arguments[0].scrollIntoView();", saveButton);	
 		wait.until(ExpectedConditions.visibilityOf(saveButton));
-		saveButton.click();
+		saveButton.click();*/
+		
+		waitForFormLoader();
+	    By saveLocator = By.xpath("//button[@type='submit']");
+	    JavascriptExecutor js = (JavascriptExecutor) driver;
+		js.executeScript("arguments[0].scrollIntoView();", saveLocator);	
+	    WebElement save = wait.until(ExpectedConditions.elementToBeClickable(saveLocator));
+	    logger.info("Clicking Save button");
+	    save.click();
 	}
 	
 	public String firstNameErrorMessage()

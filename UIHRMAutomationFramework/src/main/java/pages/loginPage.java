@@ -2,6 +2,7 @@ package pages;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -26,6 +27,9 @@ public class loginPage extends BasePage
 	WebElement invalidCredentialsText;
 	@FindBy(xpath="//span[@class=\"oxd-text oxd-text--span oxd-input-field-error-message oxd-input-group__message\" and text()='Required']")
 	WebElement requiredCredentialsText;
+	//By locator: For elements that appear dynamically, disappear, get replaced or need repeated visibility checks.
+	private By dashboardHeading = By.xpath("//h6[normalize-space()='Dashboard']");
+	private By loginError = By.cssSelector(".oxd-alert-content-text");
 	
 	public loginPage(WebDriver driver) {
 		super(driver);
@@ -52,7 +56,20 @@ public class loginPage extends BasePage
 	
 			loginbtn.click();	
 			logger.info("login button clicked");
-			
+			wait.until(ExpectedConditions.or(
+			        ExpectedConditions.visibilityOfElementLocated(dashboardHeading),
+			        ExpectedConditions.visibilityOfElementLocated(loginError)
+			    ));
+			if (!driver.findElements(loginError).isEmpty()
+		            && driver.findElement(loginError).isDisplayed()) {
+
+		        throw new AssertionError(
+		            "Login failed: " +
+		            driver.findElement(loginError).getText()
+		        );
+		    }
+
+		    logger.info("Dashboard loaded successfully");
 		}	
 		
 		
