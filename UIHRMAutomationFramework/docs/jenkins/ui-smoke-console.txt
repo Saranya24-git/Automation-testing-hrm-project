@@ -1,0 +1,276 @@
+Started by user Saranya Manoharan
+Obtained UIHRMAutomationFramework/Jenkinsfile from git https://github.com/Saranya24-git/Automation-testing-hrm-project.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in C:\ProgramData\Jenkins\.jenkins\workspace\UIHRM-Smoke
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Tool Install)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] checkout
+[2026-12-07T14:40:31.868Z] Selected Git installation does not exist. Using Default
+[2026-12-07T14:40:31.868Z] The recommended git tool is: NONE
+[2026-12-07T14:40:31.868Z] No credentials specified
+[2026-12-07T14:40:31.868Z]  > git.exe rev-parse --resolve-git-dir C:\ProgramData\Jenkins\.jenkins\workspace\UIHRM-Smoke\.git # timeout=10
+[2026-12-07T14:40:31.910Z] Fetching changes from the remote Git repository
+[2026-12-07T14:40:31.914Z]  > git.exe config remote.origin.url https://github.com/Saranya24-git/Automation-testing-hrm-project.git # timeout=10
+[2026-12-07T14:40:31.956Z] Fetching upstream changes from https://github.com/Saranya24-git/Automation-testing-hrm-project.git
+[2026-12-07T14:40:31.956Z]  > git.exe --version # timeout=10
+[2026-12-07T14:40:31.996Z]  > git --version # 'git version 2.54.0.windows.1'
+[2026-12-07T14:40:31.996Z]  > git.exe fetch --tags --force --progress -- https://github.com/Saranya24-git/Automation-testing-hrm-project.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-07T14:40:32.796Z]  > git.exe rev-parse "refs/remotes/origin/master^{commit}" # timeout=10
+[2026-12-07T14:40:32.835Z] Checking out Revision 336394a2d6c57e9e58e566a5bd69df866489fdb5 (refs/remotes/origin/master)
+[2026-12-07T14:40:32.835Z]  > git.exe config core.sparsecheckout # timeout=10
+[2026-12-07T14:40:32.883Z]  > git.exe checkout -f 336394a2d6c57e9e58e566a5bd69df866489fdb5 # timeout=10
+[2026-12-07T14:40:32.955Z] Commit message: "Updating testdata and smoke test cases"
+[2026-12-07T14:40:32.956Z]  > git.exe rev-list --no-walk 336394a2d6c57e9e58e566a5bd69df866489fdb5 # timeout=10
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Verify Environment)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] bat
+[2026-12-07T14:40:33.693Z] 
+[2026-12-07T14:40:33.693Z] C:\ProgramData\Jenkins\.jenkins\workspace\UIHRM-Smoke>echo JAVA_HOME=C:\Program Files\Java\jdk-17 
+[2026-12-07T14:40:33.693Z] JAVA_HOME=C:\Program Files\Java\jdk-17
+[Pipeline] bat
+[2026-12-07T14:40:34.022Z] 
+[2026-12-07T14:40:34.022Z] C:\ProgramData\Jenkins\.jenkins\workspace\UIHRM-Smoke>java -version 
+[2026-12-07T14:40:34.022Z] java version "17.0.12" 2024-07-16 LTS
+[2026-12-07T14:40:34.022Z] Java(TM) SE Runtime Environment (build 17.0.12+8-LTS-286)
+[2026-12-07T14:40:34.022Z] Java HotSpot(TM) 64-Bit Server VM (build 17.0.12+8-LTS-286, mixed mode, sharing)
+[Pipeline] bat
+[2026-12-07T14:40:34.385Z] 
+[2026-12-07T14:40:34.385Z] C:\ProgramData\Jenkins\.jenkins\workspace\UIHRM-Smoke>mvn -version 
+[2026-12-07T14:40:34.636Z] Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)
+[2026-12-07T14:40:34.636Z] Maven home: C:\ProgramData\Jenkins\.jenkins\tools\hudson.tasks.Maven_MavenInstallation\Maven3
+[2026-12-07T14:40:34.636Z] Java version: 17.0.12, vendor: Oracle Corporation, runtime: C:\Program Files\Java\jdk-17
+[2026-12-07T14:40:34.636Z] Default locale: en_IN, platform encoding: Cp1252, time zone: Asia/Calcutta
+[2026-12-07T14:40:34.636Z] OS name: "windows 10", version: "10.0", arch: "amd64", family: "windows"
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Run UI Smoke Tests)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] dir
+[2026-12-07T14:40:35.295Z] Running in C:\ProgramData\Jenkins\.jenkins\workspace\UIHRM-Smoke\UIHRMAutomationFramework
+[Pipeline] {
+[Pipeline] bat
+[2026-12-07T14:40:35.598Z] 
+[2026-12-07T14:40:35.598Z] C:\ProgramData\Jenkins\.jenkins\workspace\UIHRM-Smoke\UIHRMAutomationFramework>mvn -B clean test -Psmoke 
+[2026-12-07T14:40:36.971Z] [INFO] Scanning for projects...
+[2026-12-07T14:40:36.971Z] [INFO] Loaded 24782 auto-discovered prefixes for remote repository jcenter (prefixes-jcenter.txt)
+[2026-12-07T14:40:37.235Z] [INFO] Loaded 24782 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[2026-12-07T14:40:37.235Z] [INFO] 
+[2026-12-07T14:40:37.235Z] [INFO] --------------< com.automation:UIHRMAutomationFramework >---------------
+[2026-12-07T14:40:37.235Z] [INFO] Building UIHRMAutomationFramework 0.0.1-SNAPSHOT
+[2026-12-07T14:40:37.235Z] [INFO]   from pom.xml
+[2026-12-07T14:40:37.235Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-07T14:40:37.235Z] [INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[2026-12-07T14:40:39.791Z] [INFO] 
+[2026-12-07T14:40:39.791Z] [INFO] --- clean:3.4.0:clean (default-clean) @ UIHRMAutomationFramework ---
+[2026-12-07T14:40:39.791Z] [INFO] Deleting C:\ProgramData\Jenkins\.jenkins\workspace\UIHRM-Smoke\UIHRMAutomationFramework\target
+[2026-12-07T14:40:39.791Z] [INFO] 
+[2026-12-07T14:40:39.791Z] [INFO] --- resources:3.3.1:resources (default-resources) @ UIHRMAutomationFramework ---
+[2026-12-07T14:40:40.058Z] [INFO] skip non existing resourceDirectory C:\ProgramData\Jenkins\.jenkins\workspace\UIHRM-Smoke\UIHRMAutomationFramework\src\main\resources
+[2026-12-07T14:40:40.058Z] [INFO] 
+[2026-12-07T14:40:40.058Z] [INFO] --- compiler:3.13.0:compile (default-compile) @ UIHRMAutomationFramework ---
+[2026-12-07T14:40:40.633Z] [INFO] Recompiling the module because of changed source code.
+[2026-12-07T14:40:40.633Z] [INFO] Compiling 19 source files with javac [debug target 17] to target\classes
+[2026-12-07T14:40:45.904Z] [INFO] 
+[2026-12-07T14:40:45.904Z] [INFO] --- resources:3.3.1:testResources (default-testResources) @ UIHRMAutomationFramework ---
+[2026-12-07T14:40:45.904Z] [INFO] Copying 5 resources from src\test\resources to target\test-classes
+[2026-12-07T14:40:45.904Z] [INFO] 
+[2026-12-07T14:40:45.904Z] [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ UIHRMAutomationFramework ---
+[2026-12-07T14:40:45.904Z] [INFO] Recompiling the module because of changed dependency.
+[2026-12-07T14:40:45.904Z] [INFO] Compiling 11 source files with javac [debug target 17] to target\test-classes
+[2026-12-07T14:40:47.292Z] [INFO] 
+[2026-12-07T14:40:47.292Z] [INFO] --- surefire:3.5.6:test (default-test) @ UIHRMAutomationFramework ---
+[2026-12-07T14:40:47.867Z] [INFO] Using auto detected provider org.apache.maven.surefire.testng.TestNGProvider
+[2026-12-07T14:40:47.867Z] [INFO] 
+[2026-12-07T14:40:47.867Z] [INFO] -------------------------------------------------------
+[2026-12-07T14:40:47.867Z] [INFO]  T E S T S
+[2026-12-07T14:40:47.867Z] [INFO] -------------------------------------------------------
+[2026-12-07T14:40:49.250Z] [INFO] Running TestSuite
+[2026-12-07T14:40:50.624Z] 20:10:50.218 INFO  [TestNG-PoolService-0] BaseTest - Starting test: addEmployeeTests | Thread: 25
+[2026-12-07T14:40:50.624Z] 20:10:50.221 INFO  [TestNG-PoolService-0] BaseTest - BASE SETUP STARTED | Thread: 25
+[2026-12-07T14:40:50.624Z] 20:10:50.225 INFO  [TestNG-PoolService-0] DriverFactory - Creating browser: chrome | Headless: false
+[2026-12-07T14:40:50.625Z] 20:10:50.226 INFO  [TestNG-PoolService-0] DriverFactory - Initializing ChromeDriver
+[2026-12-07T14:40:58.743Z] Dec 07, 2026 8:10:58 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+[2026-12-07T14:40:58.743Z] WARNING: Unable to find CDP implementation matching 158
+[2026-12-07T14:40:58.743Z] Dec 07, 2026 8:10:58 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+[2026-12-07T14:40:58.743Z] WARNING: Unable to find version of CDP to use for 158.0.8127.107. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+[2026-12-07T14:40:58.743Z] 20:10:58.327 INFO  [TestNG-PoolService-0] DriverFactory - WebDriver created successfully | Thread: 25
+[2026-12-07T14:40:58.743Z] 20:10:58.327 INFO  [TestNG-PoolService-0] BaseTest - DriverFactory driver: ChromeDriver: chrome on windows (dcfaac19342d1b0693e6aaf6a98f4ac2) | Thread: 25
+[2026-12-07T14:40:58.743Z] 20:10:58.327 INFO  [TestNG-PoolService-0] BaseTest - BaseTest driver assigned: ChromeDriver: chrome on windows (dcfaac19342d1b0693e6aaf6a98f4ac2)
+[2026-12-07T14:40:58.743Z] 20:10:58.327 INFO  [TestNG-PoolService-0] BaseTest - Navigating to URL: https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
+[2026-12-07T14:41:02.030Z] 20:11:01.950 INFO  [TestNG-PoolService-0] loginPage - Username and Password entered
+[2026-12-07T14:41:02.285Z] 20:11:02.022 INFO  [TestNG-PoolService-0] loginPage - login button clicked
+[2026-12-07T14:41:58.507Z] 20:11:53.610 INFO  [TestNG-PoolService-0] loginPage - Dashboard loaded successfully
+[2026-12-07T14:42:54.738Z] 20:12:45.771 INFO  [TestNG-PoolService-0] addEmployeePage - lastname entered as 
+[2026-12-07T14:43:41.398Z] 20:13:36.515 INFO  [TestNG-PoolService-0] addEmployeePage - Clicking Save button
+[2026-12-07T14:44:37.610Z] 20:14:33.042 INFO  [TestNG-PoolService-0] dashboardPage - profile dropdown clicked
+[2026-12-07T14:44:37.610Z] 20:14:34.193 INFO  [TestNG-PoolService-0] loginPage - Username and Password entered
+[2026-12-07T14:44:37.610Z] 20:14:34.251 INFO  [TestNG-PoolService-0] loginPage - login button clicked
+[2026-12-07T14:45:33.860Z] 20:15:25.626 INFO  [TestNG-PoolService-0] loginPage - Dashboard loaded successfully
+[2026-12-07T14:45:33.860Z] 20:15:25.688 INFO  [TestNG-PoolService-0] BaseTest - Ending test: addEmployeeTests | Thread: 25
+[2026-12-07T14:45:33.860Z] 20:15:25.688 INFO  [TestNG-PoolService-0] DriverFactory - Closing WebDriver | Thread: 25
+[2026-12-07T14:45:33.860Z] 20:15:26.459 INFO  [TestNG-PoolService-0] BaseTest - Starting test: deleteEmployeeTests | Thread: 46
+[2026-12-07T14:45:33.860Z] 20:15:26.459 INFO  [TestNG-PoolService-0] BaseTest - BASE SETUP STARTED | Thread: 46
+[2026-12-07T14:45:33.860Z] 20:15:26.459 INFO  [TestNG-PoolService-0] DriverFactory - Creating browser: chrome | Headless: false
+[2026-12-07T14:45:33.860Z] 20:15:26.460 INFO  [TestNG-PoolService-0] DriverFactory - Initializing ChromeDriver
+[2026-12-07T14:45:33.860Z] Dec 07, 2026 8:15:27 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+[2026-12-07T14:45:33.860Z] WARNING: Unable to find CDP implementation matching 158
+[2026-12-07T14:45:33.860Z] Dec 07, 2026 8:15:27 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+[2026-12-07T14:45:33.860Z] WARNING: Unable to find version of CDP to use for 158.0.8127.107. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+[2026-12-07T14:45:33.860Z] 20:15:27.306 INFO  [TestNG-PoolService-0] DriverFactory - WebDriver created successfully | Thread: 46
+[2026-12-07T14:45:33.860Z] 20:15:27.306 INFO  [TestNG-PoolService-0] BaseTest - DriverFactory driver: ChromeDriver: chrome on windows (23546735b31be94ca733cbfb92fc0401) | Thread: 46
+[2026-12-07T14:45:33.861Z] 20:15:27.306 INFO  [TestNG-PoolService-0] BaseTest - BaseTest driver assigned: ChromeDriver: chrome on windows (23546735b31be94ca733cbfb92fc0401)
+[2026-12-07T14:45:33.861Z] 20:15:27.306 INFO  [TestNG-PoolService-0] BaseTest - Navigating to URL: https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
+[2026-12-07T14:45:33.861Z] 20:15:32.436 INFO  [TestNG-PoolService-0] loginPage - Username and Password entered
+[2026-12-07T14:45:33.861Z] 20:15:32.502 INFO  [TestNG-PoolService-0] loginPage - login button clicked
+[2026-12-07T14:46:30.061Z] 20:16:24.096 INFO  [TestNG-PoolService-0] loginPage - Dashboard loaded successfully
+[2026-12-07T14:47:16.757Z] 20:17:15.038 INFO  [TestNG-PoolService-0] PIMPage - Searching employee with ID: 0295
+[2026-12-07T14:49:08.200Z] 20:18:58.173 INFO  [TestNG-PoolService-0] BaseTest - Ending test: deleteEmployeeTests | Thread: 46
+[2026-12-07T14:49:08.200Z] 20:18:58.174 INFO  [TestNG-PoolService-0] DriverFactory - Closing WebDriver | Thread: 46
+[2026-12-07T14:49:08.200Z] 20:18:58.913 INFO  [TestNG-PoolService-0] BaseTest - Starting test: loginTests | Thread: 64
+[2026-12-07T14:49:08.200Z] 20:18:58.913 INFO  [TestNG-PoolService-0] BaseTest - BASE SETUP STARTED | Thread: 64
+[2026-12-07T14:49:08.200Z] 20:18:58.913 INFO  [TestNG-PoolService-0] DriverFactory - Creating browser: chrome | Headless: false
+[2026-12-07T14:49:08.200Z] 20:18:58.914 INFO  [TestNG-PoolService-0] DriverFactory - Initializing ChromeDriver
+[2026-12-07T14:49:08.200Z] Dec 07, 2026 8:18:59 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+[2026-12-07T14:49:08.200Z] WARNING: Unable to find CDP implementation matching 158
+[2026-12-07T14:49:08.200Z] Dec 07, 2026 8:18:59 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+[2026-12-07T14:49:08.200Z] WARNING: Unable to find version of CDP to use for 158.0.8127.107. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+[2026-12-07T14:49:08.200Z] 20:18:59.652 INFO  [TestNG-PoolService-0] DriverFactory - WebDriver created successfully | Thread: 64
+[2026-12-07T14:49:08.200Z] 20:18:59.652 INFO  [TestNG-PoolService-0] BaseTest - DriverFactory driver: ChromeDriver: chrome on windows (8d1b378d58ad916dd70bb1a7b120a4d3) | Thread: 64
+[2026-12-07T14:49:08.200Z] 20:18:59.652 INFO  [TestNG-PoolService-0] BaseTest - BaseTest driver assigned: ChromeDriver: chrome on windows (8d1b378d58ad916dd70bb1a7b120a4d3)
+[2026-12-07T14:49:08.200Z] 20:18:59.652 INFO  [TestNG-PoolService-0] BaseTest - Navigating to URL: https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
+[2026-12-07T14:49:08.201Z] 20:19:03.046 INFO  [TestNG-PoolService-0] BaseTest - Test driver: ChromeDriver: chrome on windows (8d1b378d58ad916dd70bb1a7b120a4d3)
+[2026-12-07T14:49:08.201Z] 20:19:04.286 INFO  [TestNG-PoolService-0] loginPage - Username and Password entered
+[2026-12-07T14:49:08.201Z] 20:19:04.348 INFO  [TestNG-PoolService-0] loginPage - login button clicked
+[2026-12-07T14:50:04.457Z] 20:19:59.103 INFO  [TestNG-PoolService-0] loginPage - Dashboard loaded successfully
+[2026-12-07T14:50:04.457Z] 20:19:59.152 INFO  [TestNG-PoolService-0] BaseTest - Ending test: loginTests | Thread: 64
+[2026-12-07T14:50:04.457Z] 20:19:59.152 INFO  [TestNG-PoolService-0] DriverFactory - Closing WebDriver | Thread: 64
+[2026-12-07T14:50:04.457Z] 20:19:59.459 INFO  [TestNG-PoolService-0] BaseTest - Starting test: logoutTests | Thread: 81
+[2026-12-07T14:50:04.457Z] 20:19:59.459 INFO  [TestNG-PoolService-0] BaseTest - BASE SETUP STARTED | Thread: 81
+[2026-12-07T14:50:04.457Z] 20:19:59.459 INFO  [TestNG-PoolService-0] DriverFactory - Creating browser: chrome | Headless: false
+[2026-12-07T14:50:04.457Z] 20:19:59.459 INFO  [TestNG-PoolService-0] DriverFactory - Initializing ChromeDriver
+[2026-12-07T14:50:04.457Z] Dec 07, 2026 8:20:00 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+[2026-12-07T14:50:04.457Z] WARNING: Unable to find CDP implementation matching 158
+[2026-12-07T14:50:04.457Z] Dec 07, 2026 8:20:00 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+[2026-12-07T14:50:04.457Z] WARNING: Unable to find version of CDP to use for 158.0.8127.107. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+[2026-12-07T14:50:04.457Z] 20:20:00.136 INFO  [TestNG-PoolService-0] DriverFactory - WebDriver created successfully | Thread: 81
+[2026-12-07T14:50:04.457Z] 20:20:00.137 INFO  [TestNG-PoolService-0] BaseTest - DriverFactory driver: ChromeDriver: chrome on windows (761ea8490e11666af7f454abe8197a24) | Thread: 81
+[2026-12-07T14:50:04.457Z] 20:20:00.137 INFO  [TestNG-PoolService-0] BaseTest - BaseTest driver assigned: ChromeDriver: chrome on windows (761ea8490e11666af7f454abe8197a24)
+[2026-12-07T14:50:04.457Z] 20:20:00.137 INFO  [TestNG-PoolService-0] BaseTest - Navigating to URL: https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
+[2026-12-07T14:50:04.457Z] 20:20:03.624 INFO  [TestNG-PoolService-0] loginPage - Username and Password entered
+[2026-12-07T14:50:04.457Z] 20:20:03.692 INFO  [TestNG-PoolService-0] loginPage - login button clicked
+[2026-12-07T14:51:00.670Z] 20:20:55.353 INFO  [TestNG-PoolService-0] loginPage - Dashboard loaded successfully
+[2026-12-07T14:51:00.670Z] 20:20:55.443 INFO  [TestNG-PoolService-0] dashboardPage - profile dropdown clicked
+[2026-12-07T14:51:00.670Z] 20:20:56.199 INFO  [TestNG-PoolService-0] BaseTest - Ending test: logoutTests | Thread: 81
+[2026-12-07T14:51:00.670Z] 20:20:56.199 INFO  [TestNG-PoolService-0] DriverFactory - Closing WebDriver | Thread: 81
+[2026-12-07T14:51:00.670Z] 20:20:56.531 INFO  [TestNG-PoolService-0] BaseTest - Starting test: searchEmployeeTest | Thread: 97
+[2026-12-07T14:51:00.670Z] 20:20:56.532 INFO  [TestNG-PoolService-0] BaseTest - BASE SETUP STARTED | Thread: 97
+[2026-12-07T14:51:00.670Z] 20:20:56.532 INFO  [TestNG-PoolService-0] DriverFactory - Creating browser: chrome | Headless: false
+[2026-12-07T14:51:00.670Z] 20:20:56.532 INFO  [TestNG-PoolService-0] DriverFactory - Initializing ChromeDriver
+[2026-12-07T14:51:00.670Z] Dec 07, 2026 8:20:57 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+[2026-12-07T14:51:00.670Z] WARNING: Unable to find CDP implementation matching 158
+[2026-12-07T14:51:00.670Z] Dec 07, 2026 8:20:57 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+[2026-12-07T14:51:00.670Z] WARNING: Unable to find version of CDP to use for 158.0.8127.107. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+[2026-12-07T14:51:00.670Z] 20:20:57.176 INFO  [TestNG-PoolService-0] DriverFactory - WebDriver created successfully | Thread: 97
+[2026-12-07T14:51:00.670Z] 20:20:57.176 INFO  [TestNG-PoolService-0] BaseTest - DriverFactory driver: ChromeDriver: chrome on windows (f939c17d2c923d15fe9713be0d2b31b0) | Thread: 97
+[2026-12-07T14:51:00.670Z] 20:20:57.177 INFO  [TestNG-PoolService-0] BaseTest - BaseTest driver assigned: ChromeDriver: chrome on windows (f939c17d2c923d15fe9713be0d2b31b0)
+[2026-12-07T14:51:00.670Z] 20:20:57.177 INFO  [TestNG-PoolService-0] BaseTest - Navigating to URL: https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
+[2026-12-07T14:51:01.238Z] 20:21:00.974 INFO  [TestNG-PoolService-0] loginPage - Username and Password entered
+[2026-12-07T14:51:01.238Z] 20:21:01.039 INFO  [TestNG-PoolService-0] loginPage - login button clicked
+[2026-12-07T14:51:57.484Z] 20:21:52.774 INFO  [TestNG-PoolService-0] loginPage - Dashboard loaded successfully
+[2026-12-07T14:52:44.149Z] 20:22:43.715 INFO  [TestNG-PoolService-0] PIMPage - Searching employee with ID: 1182
+[2026-12-07T14:53:40.371Z] 20:23:36.490 INFO  [TestNG-PoolService-0] BaseTest - Ending test: searchEmployeeTest | Thread: 97
+[2026-12-07T14:53:40.371Z] 20:23:36.491 INFO  [TestNG-PoolService-0] DriverFactory - Closing WebDriver | Thread: 97
+[2026-12-07T14:53:40.371Z] 20:23:37.189 INFO  [TestNG-PoolService-0] BaseTest - Starting test: updateEmployeeTest | Thread: 115
+[2026-12-07T14:53:40.371Z] 20:23:37.189 INFO  [TestNG-PoolService-0] BaseTest - BASE SETUP STARTED | Thread: 115
+[2026-12-07T14:53:40.371Z] 20:23:37.190 INFO  [TestNG-PoolService-0] DriverFactory - Creating browser: chrome | Headless: false
+[2026-12-07T14:53:40.371Z] 20:23:37.190 INFO  [TestNG-PoolService-0] DriverFactory - Initializing ChromeDriver
+[2026-12-07T14:53:40.371Z] Dec 07, 2026 8:23:37 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+[2026-12-07T14:53:40.371Z] WARNING: Unable to find CDP implementation matching 158
+[2026-12-07T14:53:40.371Z] Dec 07, 2026 8:23:37 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+[2026-12-07T14:53:40.371Z] WARNING: Unable to find version of CDP to use for 158.0.8127.107. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+[2026-12-07T14:53:40.371Z] 20:23:37.946 INFO  [TestNG-PoolService-0] DriverFactory - WebDriver created successfully | Thread: 115
+[2026-12-07T14:53:40.371Z] 20:23:37.946 INFO  [TestNG-PoolService-0] BaseTest - DriverFactory driver: ChromeDriver: chrome on windows (21d4e0b04ef4d69f94dc45b22138bb14) | Thread: 115
+[2026-12-07T14:53:40.371Z] 20:23:37.946 INFO  [TestNG-PoolService-0] BaseTest - BaseTest driver assigned: ChromeDriver: chrome on windows (21d4e0b04ef4d69f94dc45b22138bb14)
+[2026-12-07T14:53:40.371Z] 20:23:37.946 INFO  [TestNG-PoolService-0] BaseTest - Navigating to URL: https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
+[2026-12-07T14:53:41.752Z] 20:23:41.516 INFO  [TestNG-PoolService-0] loginPage - Username and Password entered
+[2026-12-07T14:53:41.752Z] 20:23:41.595 INFO  [TestNG-PoolService-0] loginPage - login button clicked
+[2026-12-07T14:54:37.975Z] 20:24:33.195 INFO  [TestNG-PoolService-0] loginPage - Dashboard loaded successfully
+[2026-12-07T14:55:24.680Z] 20:25:24.088 INFO  [TestNG-PoolService-0] PIMPage - Searching employee with ID: 0313
+[2026-12-07T14:59:01.200Z] 20:28:48.082 INFO  [TestNG-PoolService-0] personalDetailsPage - firstname field updated as 
+[2026-12-07T15:02:22.716Z] 20:32:11.240 INFO  [TestNG-PoolService-0] jobDetailsPage - Job updated successfully as 
+[2026-12-07T15:03:59.113Z] 20:33:52.610 INFO  [TestNG-PoolService-0] PIMPage - Searching employee with ID: 0313
+[2026-12-07T15:05:35.567Z] 20:35:33.460 INFO  [TestNG-PoolService-0] BaseTest - Ending test: updateEmployeeTest | Thread: 115
+[2026-12-07T15:05:35.567Z] 20:35:33.460 INFO  [TestNG-PoolService-0] DriverFactory - Closing WebDriver | Thread: 115
+[2026-12-07T15:05:35.568Z] [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1486 s -- in TestSuite
+[2026-12-07T15:05:35.568Z] [INFO] 
+[2026-12-07T15:05:35.568Z] [INFO] Results:
+[2026-12-07T15:05:35.568Z] [INFO] 
+[2026-12-07T15:05:35.568Z] [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[2026-12-07T15:05:35.568Z] [INFO] 
+[2026-12-07T15:05:35.568Z] [INFO] ------------------------------------------------------------------------
+[2026-12-07T15:05:35.568Z] [INFO] BUILD SUCCESS
+[2026-12-07T15:05:35.568Z] [INFO] ------------------------------------------------------------------------
+[2026-12-07T15:05:35.568Z] [INFO] Total time:  24:58 min
+[2026-12-07T15:05:35.568Z] [INFO] Finished at: 2026-12-07T20:35:35+05:30
+[2026-12-07T15:05:35.568Z] [INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] junit
+[2026-12-07T15:05:35.883Z] Recording test results
+[2026-12-07T15:05:35.897Z] [Checks API] No suitable checks publisher found.
+[Pipeline] echo
+[2026-12-07T15:05:35.916Z] UI Smoke Tests completed successfully!
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
