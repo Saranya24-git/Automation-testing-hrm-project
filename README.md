@@ -36,6 +36,6 @@ GitHub Repository → Jenkins SCM Checkout → Maven Build → TestNG Group Sele
 <img width="1920" height="746" alt="ui-smoke-test-results" src="https://github.com/user-attachments/assets/2512dc5e-6072-45ab-8c19-6e6759cbcdf6" />
 
 ### Complete Console Output
-[View UI Smoke Jenkins Console Log](docs/jenkins/ui-smoke-console.txt)
+[View UI Smoke Jenkins Console Log](UIHRMAutomationFramework/docs/jenkins/ui-smoke-console.txt)
 
 
