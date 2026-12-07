@@ -30,11 +30,12 @@ GitHub Repository → Jenkins SCM Checkout → Maven Build → TestNG Group Sele
 ## Jenkins API Smoke Execution Evidence
 
 ### Pipeline Execution
-![UI Smoke Pipeline](docs/jenkins/ui-smoke-pipeline.png)
+<img width="1920" height="758" alt="ui-smoke-pipeline" src="https://github.com/user-attachments/assets/52412653-0b0d-47e6-b072-8bdd676c29c0" />
 
 ### Test Execution Results
-![UI Smoke Test Results](docs/jenkins/ui-smoke-test-results.png)
+<img width="1920" height="746" alt="ui-smoke-test-results" src="https://github.com/user-attachments/assets/2512dc5e-6072-45ab-8c19-6e6759cbcdf6" />
 
 ### Complete Console Output
-[View UI Smoke Jenkins Console Log](docs/jenkins/ui-smoke-console.txt)
+
+
 
