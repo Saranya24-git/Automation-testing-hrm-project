@@ -46,7 +46,7 @@ public class searchEmployeeTest extends BaseTest
 		Assert.assertEquals(pim.checkEmployeeNameTable(),data.getEmpName());
 	}
 	
-	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"smoke", "regression"})
+	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"regression"})
 	public void TC16_SearchEmployeeByID(SearchEmployeeData data)
 	{
 		loginPage login = new loginPage(driver);
@@ -79,7 +79,7 @@ public class searchEmployeeTest extends BaseTest
 		String status = row.findElement(By.xpath(".//div//div[6]")).getText();
 		Assert.assertEquals(status, data.getEmpStatus());		
 	}
-	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"smoke", "regression"})
+	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"regression"})
 	public void TC18_SearchEmployeeByJobTitle(SearchEmployeeData data)
 	{
 		loginPage login = new loginPage(driver);
