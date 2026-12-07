@@ -17,7 +17,7 @@ import pages.addEmployeePage;
 
 public class addEmployeeTests extends BaseTest
 {
-	@Test(dataProvider = "TestData" , dataProviderClass=TestDataProvider.class, groups = {"smoke", "regression"})
+	@Test(dataProvider = "TestData" , dataProviderClass=TestDataProvider.class, groups = {"regression"})
 	public void TC08_VerifyAddEmployeewithvaliddetails(AddEmployeeData data) {
 		loginPage login = new loginPage(driver);
 		String loginPageCheck = login.isLoginPageVisible();
