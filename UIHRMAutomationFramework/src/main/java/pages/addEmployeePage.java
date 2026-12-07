@@ -82,9 +82,10 @@ public class addEmployeePage extends BasePage
 		
 		waitForFormLoader();
 	    By saveLocator = By.xpath("//button[@type='submit']");
+	    WebElement save = wait.until(ExpectedConditions.visibilityOfElementLocated(saveLocator));
 	    JavascriptExecutor js = (JavascriptExecutor) driver;
-		js.executeScript("arguments[0].scrollIntoView();", saveLocator);	
-	    WebElement save = wait.until(ExpectedConditions.elementToBeClickable(saveLocator));
+		js.executeScript("arguments[0].scrollIntoView();", save);	
+	    wait.until(ExpectedConditions.elementToBeClickable(save));
 	    logger.info("Clicking Save button");
 	    save.click();
 	}
