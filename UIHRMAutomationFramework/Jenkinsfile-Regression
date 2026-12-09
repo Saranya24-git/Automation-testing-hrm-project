@@ -28,6 +28,59 @@ pipeline {
                 bat 'mvn -version'
             }
         }
+        
+        stage('Check OrangeHRM Connectivity') {
+    steps {
+        bat 'whoami'
+        bat 'netsh winhttp show proxy'
+
+        powershell '''
+            $url = 'https://opensource-demo.orangehrmlive.com/web/index.php/auth/login'
+            $hostName = 'opensource-demo.orangehrmlive.com'
+
+            Write-Host "Checking DNS resolution..."
+
+            try {
+                Resolve-DnsName $hostName -ErrorAction Stop
+                Write-Host "DNS resolution successful"
+            }
+            catch {
+                Write-Host "DNS resolution failed: $($_.Exception.Message)"
+                exit 1
+            }
+
+            Write-Host "Checking HTTPS connectivity..."
+
+            $tcp = Test-NetConnection $hostName -Port 443 -WarningAction SilentlyContinue
+
+            Write-Host "TCP connection successful: $($tcp.TcpTestSucceeded)"
+
+            if (-not $tcp.TcpTestSucceeded) {
+                exit 1
+            }
+
+            Write-Host "Checking OrangeHRM HTTP response..."
+
+            try {
+                $response = Invoke-WebRequest `
+                    -Uri $url `
+                    -UseBasicParsing `
+                    -TimeoutSec 45
+
+                Write-Host "HTTP Status: $($response.StatusCode)"
+            }
+            catch {
+                if ($_.Exception.Response) {
+                    Write-Host "HTTP response received: $([int]$_.Exception.Response.StatusCode)"
+                }
+                else {
+                    Write-Host "HTTP request failed: $($_.Exception.Message)"
+                    exit 1
+                }
+            }
+        '''
+    }
+}
 
         stage('Run UI Regression Tests') {
     steps {
