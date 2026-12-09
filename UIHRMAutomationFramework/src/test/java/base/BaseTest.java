@@ -38,11 +38,25 @@ public class BaseTest
 		        Thread.currentThread().getId()
 		    );
 		 
-		 String browser = ConfigReader.get("browser");
-
-		 boolean headless =Boolean.parseBoolean(ConfigReader.get("headless"));
+		 String browser = System.getProperty("browser");
 		 
-		 DriverFactory.createDriver(browser, headless);
+		 if (browser == null || browser.isBlank()) {
+			    browser = ConfigReader.get("browser");
+			}
+		 
+		 String headlessValue = System.getProperty("headless");
+
+		 if (headlessValue == null) {
+		     headlessValue = ConfigReader.get("headless");
+		 }
+		 
+		 boolean headless =Boolean.parseBoolean(headlessValue);
+		 
+		 logger.info("Resolved browser: {}", browser);
+		 logger.info("Headless system property: {}", System.getProperty("headless"));
+		 logger.info("Resolved headless value: {}", headless);
+		 
+		 DriverFactory.createDriver(browser, headless);		 
 		 
 		 driver = DriverFactory.getDriver();
 		 
@@ -55,7 +69,7 @@ public class BaseTest
 		 logger.info("WebDriver created: {}", driver);
 		 
 		 driver.manage().timeouts().implicitlyWait(Duration.ZERO);
-		 driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
+		
 		 String url = ConfigReader.get("url");
 		 logger.info("Navigating to URL: {}", url);
 		 driver.get(url);	

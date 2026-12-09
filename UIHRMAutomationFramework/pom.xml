@@ -107,6 +107,9 @@
     <configuration>
         <groups>${testng.groups}</groups>
 		<failIfNoTests>true</failIfNoTests>
+		<promoteUserPropertiesToSystemProperties>
+        true
+   		</promoteUserPropertiesToSystemProperties>
         <!-- Preserve UI parallel execution 
         <parallel>classes</parallel>
         <threadCount>3</threadCount>

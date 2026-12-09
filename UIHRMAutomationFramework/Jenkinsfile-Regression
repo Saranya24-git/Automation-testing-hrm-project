@@ -32,6 +32,9 @@ pipeline {
         stage('Run UI Regression Tests') {
     steps {
         dir('UIHRMAutomationFramework') {
+			bat 'echo Running Regression Tests in Chrome Headless Mode'
+            bat 'echo Browser=chrome'
+            bat 'echo Headless=true'
             bat 'mvn clean test -Pregression -Dbrowser=chrome -Dheadless=true'
         }
     }
