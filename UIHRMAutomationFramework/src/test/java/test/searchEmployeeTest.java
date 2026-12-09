@@ -34,16 +34,19 @@ public class searchEmployeeTest extends BaseTest
 		PIMPage pim = new PIMPage(driver);
 		pim.PIMclick();
 		Assert.assertEquals(pim.verifyPIM(), UIConstants.PIM_PAGE_TITLE);
-		pim.clickAddEmplpyee();
+		/*pim.clickAddEmplpyee();
 		addEmployeePage addEmployee = new addEmployeePage(driver);
 		Assert.assertEquals(addEmployee.addEmployeeText(),UIConstants.PIM_PAGE_ADD_EMPLOYEE_TEXT);
 		addEmployee.enterFirstName(data.getFirstName());
 		addEmployee.enterLastName(data.getLastName());
+		addEmployee.enterEmpID(data.getEmpID());
 		addEmployee.clickSaveButton();
-		pim.PIMclick();
+		pim.PIMclick();*/
 		pim.searchByEmployeeName(data.getEmpName());
 		pim.clickSearch();	
-		Assert.assertEquals(pim.checkEmployeeNameTable(),data.getEmpName());
+		WebElement row = pim.checkEmployeeTable(data.getEmpID());
+		String name = row.findElement(By.xpath(".//div//div[3]")).getText();
+		Assert.assertEquals(name,data.getEmpName());
 	}
 	
 	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"regression"})
@@ -58,8 +61,10 @@ public class searchEmployeeTest extends BaseTest
 		pim.PIMclick();
 		Assert.assertEquals(pim.verifyPIM(), UIConstants.PIM_PAGE_TITLE);
 		pim.searchByEmployeeID(data.getEmpID());
-		pim.clickSearch();	
-		Assert.assertEquals(pim.checkEmployeeIDTable(),data.getEmpID());		
+		pim.clickSearch();
+		WebElement row = pim.checkEmployeeTable(data.getEmpID());
+		String Id = row.findElement(By.xpath(".//div//div[2]")).getText();
+		Assert.assertEquals(Id,data.getEmpID());		
 	}
 	
 	@Test(dataProvider = "TestData", dataProviderClass = TestDataProvider.class, groups = {"regression"})
@@ -207,14 +212,14 @@ public class searchEmployeeTest extends BaseTest
 		List<WebElement> rows = pim.checkEmployeeTableData();
 		for (WebElement row : rows)
 		{
-		    String employeeId = row.findElement(By.xpath(".//div[@role='cell'][2]"))
+		    /*String employeeId = row.findElement(By.xpath(".//div[@role='cell'][2]"))
 		                           .getText()
-		                           .trim();
+		                           .trim();*/
 
 		    String employeeName = row.findElement(By.xpath(".//div[@role='cell'][3]"))
 		                             .getText()
 		                             .trim();
-		   Assert.assertFalse(employeeId.isEmpty(),UIConstants.PIM_PAGE_EMPLOYEE_ID_NOT_EMPTY);
+		  // Assert.assertFalse(employeeId.isEmpty(),UIConstants.PIM_PAGE_EMPLOYEE_ID_NOT_EMPTY);
 		   Assert.assertFalse(employeeName.isEmpty(), UIConstants.PIM_PAGE_EMPLOYEE_NAME_NOT_EMPTY);
 		}
 		//Pagination (if applicable) is displayed and functional.

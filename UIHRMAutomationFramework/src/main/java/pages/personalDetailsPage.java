@@ -114,8 +114,10 @@ public class personalDetailsPage extends BasePage
 	public String getemployeeFirstName()
 	{
 		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".oxd-loading-spinner")));
-		wait.until(ExpectedConditions.visibilityOf(empFirstName));
-		return empFirstName.getDomProperty("value");
+		By empFirstNamelocator = By.xpath("//input[@name='firstName']");
+		WebElement empname = wait.until(ExpectedConditions.visibilityOfElementLocated(empFirstNamelocator));
+		//wait.until(ExpectedConditions.visibilityOf(empFirstName));
+		return empname.getDomProperty("value");
 	}
 	
 	public String getemployeeLastName()

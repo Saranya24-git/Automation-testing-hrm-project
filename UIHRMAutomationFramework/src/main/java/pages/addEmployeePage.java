@@ -57,6 +57,7 @@ public class addEmployeePage extends BasePage
 	
 	public String addEmployeeText()
 	{
+		wait.until(ExpectedConditions.visibilityOf(addEmplpyeeText));
 		return addEmplpyeeText.getText();
 	}
 	
@@ -92,11 +93,13 @@ public class addEmployeePage extends BasePage
 	
 	public String firstNameErrorMessage()
 	{
+		wait.until(ExpectedConditions.visibilityOf(firstNameErrorText));
 		return firstNameErrorText.getText();
 	}
 	
 	public String lastNameErrorMessage()
 	{
+		wait.until(ExpectedConditions.visibilityOf(lastNameErrorText));
 		return lastNameErrorText.getText();
 	}
 	
@@ -109,6 +112,15 @@ public class addEmployeePage extends BasePage
 	}
 	
 	public void enterExistingEmpID(String empID)
+	{
+		empIDField.click();
+		empIDField.sendKeys(Keys.CONTROL + "a");
+		empIDField.sendKeys(Keys.DELETE);
+		empIDField.sendKeys(empID);
+		empIDField.sendKeys(Keys.TAB);
+	}
+	
+	public void enterEmpID(String empID)
 	{
 		empIDField.click();
 		empIDField.sendKeys(Keys.CONTROL + "a");

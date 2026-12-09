@@ -56,7 +56,7 @@ public class loginPage extends BasePage
 	
 			loginbtn.click();	
 			logger.info("login button clicked");
-			wait.until(ExpectedConditions.or(
+			/*wait.until(ExpectedConditions.or(
 			        ExpectedConditions.visibilityOfElementLocated(dashboardHeading),
 			        ExpectedConditions.visibilityOfElementLocated(loginError)
 			    ));
@@ -69,17 +69,19 @@ public class loginPage extends BasePage
 		        );
 		    }
 
-		    logger.info("Dashboard loaded successfully");
+		    logger.info("Dashboard loaded successfully");*/
 		}	
 		
 		
 		public String verifyInvalidCredentials()
 		{
+			wait.until(ExpectedConditions.visibilityOf(invalidCredentialsText));
 			return invalidCredentialsText.getText();
 		}
 		
 		public String verifyRequiredCredentials()
 		{
+			wait.until(ExpectedConditions.visibilityOf(requiredCredentialsText));
 			return requiredCredentialsText.getText();
 		}
 }

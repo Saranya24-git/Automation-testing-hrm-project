@@ -1,6 +1,8 @@
 package pages;
 
+import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import org.apache.logging.log4j.LogManager;
@@ -87,13 +89,15 @@ public class PIMPage extends BasePage
 	
 	public void PIMclick()
 	{
+		wait.until(ExpectedConditions.elementToBeClickable(PIMOption));
 		PIMOption.click();
 	}
 	
 	public String verifyPIM()
 	{
-		waitForFormLoader();
-		return pimText.getText();
+		wait.until(ExpectedConditions.visibilityOf(pimText));
+		waitForFormLoader();		
+		return pimText.getText().trim();
 		
 	}
 	
@@ -113,25 +117,71 @@ public class PIMPage extends BasePage
 	
 	public String validateEmployeeInfoText()
 	{
+		wait.until(ExpectedConditions.visibilityOf(empInfoText));
 		return empInfoText.getText();
 	}
 
 	
 	public void searchByEmployeeName(String employeename)
 	{
+		wait.until(ExpectedConditions.visibilityOf(empNameField));
 		empNameField.sendKeys(employeename);
 	}
 	
 	public void clickSearch()
 	{
-		searchButton.click();
+		//searchButton.click();
+		
+		// Capture the existing first row before searching
+
+		    WebElement oldFirstRow = tableRows.isEmpty() ? null : tableRows.get(0);
+
+		    // Click Search
+		    wait.until(
+		            ExpectedConditions.elementToBeClickable(searchButton)).click();
+
+		    // Wait until the old table row is replaced
+		    if (oldFirstRow != null) {
+
+		        wait.until(
+		            ExpectedConditions.stalenessOf(oldFirstRow)
+		        );
+		    }
+
+		    // Wait for OrangeHRM loading overlays
+		    waitForFormLoader();
+
+		    // Wait until either new rows or the empty-state message appears
+		   /* wait.until(driver -> {
+
+		        boolean rowsDisplayed = tableRows
+		                .stream()
+		                .anyMatch(WebElement::isDisplayed);
+
+		        boolean noRecordsDisplayed =
+		                noRecordFoundText.isDisplayed();
+		                //isEmpty() && noRecordFoundText.get(0).isDisplayed();
+
+		        return rowsDisplayed || noRecordsDisplayed;
+		    });
+
+		    logger.info("Employee search results refreshed successfully");*/
+		
 	}
 	
 	public String checkEmployeeNameTable()
 	{
 		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".oxd-loading-spinner")));
-		wait.until(ExpectedConditions.visibilityOfAllElements(tableRows));
-		return tableEmployeeName.getText();
+		//wait.until(ExpectedConditions.visibilityOfAllElements(tableRows));
+		By employeeNameLocator =
+		        By.xpath("//div[@class=\"oxd-table-row oxd-table-row--with-border oxd-table-row--clickable\"]//div[3]//div");
+		//wait.until(ExpectedConditions.textToBePresentInElementLocated(
+			//        By.cssSelector(".oxd-table-body"),
+			        
+			  //  )
+			//);
+		WebElement empname = wait.until(ExpectedConditions.visibilityOfElementLocated(employeeNameLocator));
+		return empname.getText();
 	}
 	
 	public void searchByEmployeeID(String employeeID)
@@ -146,18 +196,28 @@ public class PIMPage extends BasePage
 	public String checkEmployeeIDTable()
 	{
 		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".oxd-loading-spinner")));
-		wait.until(ExpectedConditions.visibilityOfAllElements(tableRows));
-		return tableEmployeeID.getText();
+		By employeeIdLocator =
+		        By.xpath("//div[@class=\"oxd-table-row oxd-table-row--with-border oxd-table-row--clickable\"]//div[2]//div");
+		WebElement empId = wait.until(ExpectedConditions.visibilityOfElementLocated(employeeIdLocator));
+		return empId.getText();
 	}
 	
 	public void searchByEmployeeStatus(String employeeStatus)
 	{
+		wait.until(ExpectedConditions.elementToBeClickable(empStatusDropDown));
 		empStatusDropDown.click();
-		WebElement empStatusDropdownField = driver.findElement(By.xpath("//div[@role=\"listbox\"]//span[text()=\"" +employeeStatus+ "\"]"));
+		By statusOption = By.xpath(
+		        "//div[contains(@class,'oxd-select-option')]//span[normalize-space(.)='"
+		        + employeeStatus + "']"
+		    );
+		 WebElement option = wait.until(
+			        ExpectedConditions.visibilityOfElementLocated(statusOption)
+			    );
+		//WebElement empStatusDropdownField = driver.findElement(By.xpath("//div[@role=\"option\"]//span[text()=\"" +employeeStatus+ "\"]"));
 		JavascriptExecutor js = (JavascriptExecutor) driver;
-		js.executeScript("arguments[0].scrollIntoView({block:'center'});", empStatusDropdownField);
-		wait.until(ExpectedConditions.elementToBeClickable(empStatusDropdownField));
-		empStatusDropdownField.click();	
+		js.executeScript("arguments[0].scrollIntoView({block:'center'});", option);
+		wait.until(ExpectedConditions.elementToBeClickable(option));
+		option.click();	
 		wait.until(ExpectedConditions.textToBePresentInElement(empStatusField,employeeStatus));
 	}
 	
@@ -165,7 +225,7 @@ public class PIMPage extends BasePage
 	{
 		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".oxd-loading-spinner")));
 		wait.until(ExpectedConditions.visibilityOfAllElements(tableRows));
-		for(WebElement row:tableRows)
+		return wait.until(driver ->{for(WebElement row:tableRows)
 		{
 			String id = row.findElement(By.xpath(".//div//div[2]")).getText();
 			if(id.equals(empId))
@@ -173,24 +233,78 @@ public class PIMPage extends BasePage
 				return row;
 			}			
 		}
-		return null;
+		return null;});
 	}
 	
 	public List<WebElement> checkEmployeeTableData()
 	{
 		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".oxd-loading-spinner")));
 		waitForFormLoader();
-		return tableRows;
+		//wait.until(ExpectedConditions.visibilityOfAllElements(tableRows));
+		
+		By employeeRowsLocator =
+		        By.xpath("//div[@class=\"oxd-table-body\"]//div[@class=\"oxd-table-card\"]");
+		By noRecordsLocator = By.xpath(
+			    "//*[normalize-space()='No Records Found']"
+			);
+		 return wait.until(driver -> {
+
+		        try {		           
+
+		        	 // 1. Check whether No Records Found is displayed
+		            List<WebElement> messages =
+		                    driver.findElements(noRecordsLocator);
+
+		            if (!messages.isEmpty() && messages.get(0).isDisplayed()) {
+
+		                return Collections.emptyList();
+		            }
+
+		            // 3. Retrieve the currently displayed employee rows
+		            List<WebElement> rows = driver.findElements(employeeRowsLocator);
+		            List<WebElement> visibleRows = new ArrayList<>();
+
+		            for (WebElement row : rows) {
+
+		                if (row.isDisplayed()) {
+		                    visibleRows.add(row);
+		                }
+		            }
+
+		            // 4. Return the rows if available
+		            if (!visibleRows.isEmpty()) {
+		                return visibleRows;
+		            }
+
+		            // 5. If neither result is ready, continue waiting
+		            return null;
+
+		        } catch (StaleElementReferenceException e) {
+
+		            return null;
+		        }
+		    });
+
+	        
+		
 	}
 	
 	public void searchByEmployeeJobTitle(String jobtitle)
 	{
+		wait.until(ExpectedConditions.elementToBeClickable(empJobTitleDropDown));
 		empJobTitleDropDown.click();
-		WebElement empJobTitleDropdownField = driver.findElement(By.xpath("//div[@role=\"listbox\"]//span[text()=\"" +jobtitle+ "\"]"));
+		By JobTitleOption = By.xpath(
+		        "//div[contains(@class,'oxd-select-option')]//span[normalize-space(.)='"
+		        + jobtitle + "']"
+		    );
+		 WebElement option = wait.until(
+			        ExpectedConditions.visibilityOfElementLocated(JobTitleOption)
+			    );
+		//WebElement empJobTitleDropdownField = driver.findElement(By.xpath("//div[@role=\"option\"]//span[text()=\"" +jobtitle+ "\"]"));
 		JavascriptExecutor js = (JavascriptExecutor) driver;
-		js.executeScript("arguments[0].scrollIntoView({block:'center'});", empJobTitleDropdownField);
-		wait.until(ExpectedConditions.elementToBeClickable(empJobTitleDropdownField));
-		empJobTitleDropdownField.click();	
+		js.executeScript("arguments[0].scrollIntoView({block:'center'});", option);
+		wait.until(ExpectedConditions.elementToBeClickable(option));
+		option.click();	
 		wait.until(ExpectedConditions.textToBePresentInElement(empJobField,jobtitle));
 	}
 	
@@ -201,7 +315,7 @@ public class PIMPage extends BasePage
 
 		empSupervisorNameField.sendKeys(normalizedName);
 		WebElement option = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(
-				"//div[@role='listbox']//span[normalize-space(.)='" +
+				"//div[@role='option']//span[normalize-space(.)='" +
 						normalizedName +
 						 "']")));
 		wait.until(
@@ -217,6 +331,7 @@ public class PIMPage extends BasePage
 	
 	public List<String> getTableHeader()
 	{
+		wait.until(ExpectedConditions.visibilityOfAllElements(tableheaders));
 		List<String> headers = new ArrayList<>();
 		for(int i=1;i<tableheaders.size();i++)
 		{
@@ -284,6 +399,7 @@ public class PIMPage extends BasePage
 	
 	public void editSearchedEmployeeProfile(String empId)
 	{
+		 
 		List<WebElement> rows = checkEmployeeTableData();
 		for(WebElement row : rows)
 		{
@@ -292,12 +408,31 @@ public class PIMPage extends BasePage
                     .trim();
 			if(employeeId.equals(empId))
 			{
-				 WebElement editButton =
+				 /*WebElement editButton =
 			                row.findElement(
 			                    By.xpath(".//button//i[@class='oxd-icon bi-pencil-fill']")
 			                );
 
-			        editButton.click();
+			        editButton.click();*/
+				// Locate Edit button for the specific employee ID
+			    By editButtonLocator = By.xpath(
+			        "//div[contains(@class,'oxd-table-body')]" +
+			        "//div[contains(@class,'oxd-table-card')]" +
+			        "[.//div[@role='cell'][2][normalize-space(.)='" + empId + "']]" +
+			        "//button[.//i[contains(@class,'bi-pencil-fill')]]"
+			    );
+			    WebElement editButton = wait.until(
+			            ExpectedConditions.visibilityOfElementLocated(editButtonLocator)
+			        );
+			    JavascriptExecutor js = (JavascriptExecutor) driver;
+
+			    js.executeScript(
+			        "arguments[0].scrollIntoView({block:'center'});",
+			        editButton
+			    );
+			    wait.until(
+			            ExpectedConditions.elementToBeClickable(editButtonLocator)
+			        ).click();
 			        break;
 			}
 		}
@@ -331,16 +466,19 @@ public class PIMPage extends BasePage
 	
 	public void validateDeleteConfirmationPopup()
 	{
-		wait.until(ExpectedConditions.visibilityOf(deletePopupHeader));
+		By deletePopUpHeaderlocator = By.cssSelector(".orangehrm-modal-header");
+		wait.until(ExpectedConditions.visibilityOfElementLocated(deletePopUpHeaderlocator));
 	}
 	
 	public String validateConfirmationPopupHeader()
 	{
+		wait.until(ExpectedConditions.visibilityOf(deletePopupHeader));
 		return deletePopupHeader.getText();
 	}
 	
 	public String validateConfirmationPopupText()
 	{
+		wait.until(ExpectedConditions.visibilityOf(deletePopupText));
 		return deletePopupText.getText();
 	}
 
@@ -402,6 +540,7 @@ public class PIMPage extends BasePage
 	
 	public int getTotalRecordsCount(int expectedCount) {
 
+		wait.until(ExpectedConditions.elementToBeClickable(resetButton));
 		resetButton.click();
 		    By recordsCount = By.xpath(
 	        "//span[contains(.,'Records Found')]"

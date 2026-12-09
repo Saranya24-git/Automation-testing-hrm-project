@@ -1,10 +1,14 @@
 package base;
 
+import java.lang.reflect.Method;
 import java.time.Duration;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
@@ -18,17 +22,21 @@ public class BaseTest
 	        LogManager.getLogger(BaseTest.class);
 	
 	 @BeforeMethod(alwaysRun=true)
- 	public void Setup()
+ 	public void Setup(Method method)
  	{
-		 logger.info(
-		            "Starting test: {} | Thread: {}",
-		            getClass().getSimpleName(),
-		            Thread.currentThread().getId());
-		 
-		 logger.info(
-			        "BASE SETUP STARTED | Thread: {}",
-			        Thread.currentThread().getId()
-			    );
+
+		    logger.info("================================");
+
+		    logger.info(
+		        "TEST STARTED: {}",
+		        method.getName()
+		    );
+
+		    logger.info(
+		        "THREAD NAME: {} | THREAD ID: {}",
+		        Thread.currentThread().getName(),
+		        Thread.currentThread().getId()
+		    );
 		 
 		 String browser = ConfigReader.get("browser");
 
@@ -38,28 +46,35 @@ public class BaseTest
 		 
 		 driver = DriverFactory.getDriver();
 		 
-		 logger.info(
-			        "DriverFactory driver: {} | Thread: {}",
-			        driver,
-			        Thread.currentThread().getId()
-			    );
-		 
 		 if (driver == null) {
 		        throw new IllegalStateException(
 		            "DriverFactory returned null WebDriver"
 		        );
 		 }
 		 
-
-		 logger.info("BaseTest driver assigned: {}", driver);
+		 logger.info("WebDriver created: {}", driver);
 		 
+		 driver.manage().timeouts().implicitlyWait(Duration.ZERO);
+		 driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
+		 String url = ConfigReader.get("url");
+		 logger.info("Navigating to URL: {}", url);
+		 driver.get(url);	
 		 logger.info(
-		            "Navigating to URL: {}",
-		            ConfigReader.get("url"));
+			        "Navigation completed. Current URL: {}",
+			        driver.getCurrentUrl()
+			    );
+		 new WebDriverWait(driver, Duration.ofSeconds(30))
+	        .until(
+	            ExpectedConditions.visibilityOfElementLocated(
+	                By.name("username")
+	            )
+	        );
+
+	    logger.info(
+	        "LOGIN PAGE READY: {}",
+	        method.getName()
+	    ); 
 		 
-		 driver.get(ConfigReader.get("url"));	
-		 
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(50));
  	}
 	 
 	 @AfterMethod(alwaysRun=true)

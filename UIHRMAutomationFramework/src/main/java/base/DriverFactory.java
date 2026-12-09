@@ -1,8 +1,11 @@
 package base;
 
+import java.time.Duration;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.Dimension;
+import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -39,11 +42,15 @@ public class DriverFactory {
             	
             	logger.info("Initializing ChromeDriver");
             	ChromeOptions chromeOptions = new ChromeOptions();
+            	chromeOptions.setPageLoadStrategy(PageLoadStrategy.EAGER);
+            	chromeOptions.addArguments("--window-size=1920,1080");
 
                 if (headless)
                     chromeOptions.addArguments("--headless=new");
 
-                webDriver =  new ChromeDriver(chromeOptions);      
+                webDriver =  new ChromeDriver(chromeOptions); 
+                webDriver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(120));
+                //webDriver.manage().timeouts().implicitlyWait(Duration.ZERO);
                 break;
 
             case "edge":
