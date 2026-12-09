@@ -32,7 +32,7 @@ pipeline {
         stage('Run UI Regression Tests') {
     steps {
         dir('UIHRMAutomationFramework') {
-            bat 'mvn -B clean test -Pregression'
+            bat 'mvn clean test -Pregression -Dbrowser=chrome -Dheadless=true'
         }
     }
 }

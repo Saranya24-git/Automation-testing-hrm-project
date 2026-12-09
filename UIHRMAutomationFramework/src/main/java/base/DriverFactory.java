@@ -50,7 +50,6 @@ public class DriverFactory {
 
                 webDriver =  new ChromeDriver(chromeOptions); 
                 webDriver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(120));
-                //webDriver.manage().timeouts().implicitlyWait(Duration.ZERO);
                 break;
 
             case "edge":
@@ -81,12 +80,12 @@ public class DriverFactory {
                         browser);
                 throw new RuntimeException("Browser not supported: " + browser);
         }
-        	if (headless) {
+        	/*if (headless) {
         		webDriver.manage().window().setSize(new Dimension(1920, 1080));
         	}
         	else {
         		webDriver.manage().window().maximize();
-        	}
+        	}*/
         	
         	driver.set(webDriver);
         	logger.info(
