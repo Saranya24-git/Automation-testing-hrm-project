@@ -88,7 +88,10 @@ pipeline {
 			bat 'echo Running Regression Tests in Chrome Headless Mode'
             bat 'echo Browser=chrome'
             bat 'echo Headless=true'
-            bat 'mvn clean test -Pregression -Dbrowser=chrome -Dheadless=true -Dtest=loginTests#TC01_VerifyUserCanLogInWithValidCredentials'
+            withEnv(['SE_DEBUG=true']) {
+    				bat 'mvn clean test -Pregression -Dbrowser=chrome -Dheadless=true -Dtest=loginTests#TC01_VerifyUserCanLogInWithValidCredentials'
+			}
+            //bat 'mvn clean test -Pregression -Dbrowser=chrome -Dheadless=true -Dtest=loginTests#TC01_VerifyUserCanLogInWithValidCredentials'
             //bat 'mvn clean test -Pregression -Dbrowser=chrome -Dheadless=true'
         }
     }
