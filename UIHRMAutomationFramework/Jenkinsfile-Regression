@@ -29,7 +29,7 @@ pipeline {
             }
         }
         
-        stage('Check OrangeHRM Connectivity') {
+        /*stage('Check OrangeHRM Connectivity') {
     steps {
         bat 'whoami'
         bat 'netsh winhttp show proxy'
@@ -80,9 +80,9 @@ pipeline {
             }
         '''
     }
-}
+}*/
 
-        stage('Run UI Regression Tests') {
+        /*stage('Run UI Regression Tests') {
     steps {
         dir('UIHRMAutomationFramework') {
 			bat 'echo Running Regression Tests in Chrome Headless Mode'
@@ -93,6 +93,20 @@ pipeline {
 			}
             //bat 'mvn clean test -Pregression -Dbrowser=chrome -Dheadless=true -Dtest=loginTests#TC01_VerifyUserCanLogInWithValidCredentials'
             //bat 'mvn clean test -Pregression -Dbrowser=chrome -Dheadless=true'
+        }
+    }
+}*/
+
+stage('Run UI Regression Tests') {
+    steps {
+        dir('UIHRMAutomationFramework') {
+
+            withEnv(['SE_BROWSER_VERSION=158']) {
+
+                bat 'mvn clean test -Pregression -Dbrowser=chrome -Dheadless=true -Dtest=loginTests#TC01_VerifyUserCanLogInWithValidCredentials'
+                
+
+            }
         }
     }
 }
