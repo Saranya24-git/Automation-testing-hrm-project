@@ -103,7 +103,7 @@ stage('Run UI Regression Tests') {
 
             withEnv(['SE_BROWSER_VERSION=158']) {
 
-                bat 'mvn clean test -Pregression -Dbrowser=chrome -Dheadless=true -Dtest=loginTests#TC01_VerifyUserCanLogInWithValidCredentials'
+                bat 'mvn clean test -Pregression -Dbrowser=chrome -Dheadless=true'
                 
 
             }
