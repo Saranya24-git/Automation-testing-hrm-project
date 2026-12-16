@@ -27,7 +27,7 @@ GitHub Repository → Jenkins SCM Checkout → Maven Build → TestNG Group Sele
 - `UIHRMAutomationFramework/Jenkinsfile` – UI Smoke pipeline.
 - `UIHRMAutomationFramework/Jenkinsfile-regression` – UI Regression pipeline.
 
-## Jenkins API Smoke Execution Evidence
+## Jenkins UI Smoke Execution Evidence
 
 ### Pipeline Execution
 <img width="1920" height="758" alt="ui-smoke-pipeline" src="https://github.com/user-attachments/assets/52412653-0b0d-47e6-b072-8bdd676c29c0" />
@@ -37,5 +37,17 @@ GitHub Repository → Jenkins SCM Checkout → Maven Build → TestNG Group Sele
 
 ### Complete Console Output
 [View UI Smoke Jenkins Console Log](UIHRMAutomationFramework/docs/jenkins/ui-smoke-console.txt)
+
+## Jenkins UI Regression Execution Evidence
+
+### Pipeline Execution
+(UIHRMAutomationFramework/docs/jenkins/ui-regression-pipeline.png)
+
+### Test Execution Results
+(UIHRMAutomationFramework/docs/jenkins/ui-regression-test-results.png)
+
+### Complete Console Output
+[View UI Regression Jenkins Console Log](UIHRMAutomationFramework/docs/jenkins/ui-regression-console.txt)
+
 
 
