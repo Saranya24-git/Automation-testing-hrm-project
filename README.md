@@ -41,10 +41,10 @@ GitHub Repository → Jenkins SCM Checkout → Maven Build → TestNG Group Sele
 ## Jenkins UI Regression Execution Evidence
 
 ### Pipeline Execution
-(UIHRMAutomationFramework/docs/jenkins/ui-regression-pipeline.png)
+![UI Regression Pipeline](UIHRMAutomationFramework/docs/jenkins/ui-regression-pipeline.png)
 
 ### Test Execution Results
-(UIHRMAutomationFramework/docs/jenkins/ui-regression-test-results.png)
+![UI Regression test Results](UIHRMAutomationFramework/docs/jenkins/ui-regression-test-results.png)
 
 ### Complete Console Output
 [View UI Regression Jenkins Console Log](UIHRMAutomationFramework/docs/jenkins/ui-regression-console.txt)
