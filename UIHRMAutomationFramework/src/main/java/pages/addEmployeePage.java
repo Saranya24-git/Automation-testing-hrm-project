@@ -113,6 +113,8 @@ public class addEmployeePage extends BasePage
 	
 	public void enterExistingEmpID(String empID)
 	{
+		waitForFormLoader();
+		wait.until(ExpectedConditions.elementToBeClickable(empIDField));
 		empIDField.click();
 		empIDField.sendKeys(Keys.CONTROL + "a");
 		empIDField.sendKeys(Keys.DELETE);
@@ -122,6 +124,8 @@ public class addEmployeePage extends BasePage
 	
 	public void enterEmpID(String empID)
 	{
+		waitForFormLoader();
+		wait.until(ExpectedConditions.elementToBeClickable(empIDField));
 		empIDField.click();
 		empIDField.sendKeys(Keys.CONTROL + "a");
 		empIDField.sendKeys(Keys.DELETE);
@@ -151,6 +155,8 @@ public class addEmployeePage extends BasePage
 	
 	public void clickCancelButton()
 	{
+		waitForFormLoader();
+		wait.until(ExpectedConditions.visibilityOf(cancelButton));
 		cancelButton.click();
 	}
 	

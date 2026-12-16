@@ -72,6 +72,7 @@ public class personalDetailsPage extends BasePage
 	
 	public void updateLastName(String lastname)
 	{
+		waitForFormLoader();
 		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".oxd-loading-spinner")));
 		wait.until(ExpectedConditions.visibilityOf(empLastName));
 		empLastName.click();
@@ -82,6 +83,7 @@ public class personalDetailsPage extends BasePage
 	
 	public void updateEmployeeId(String employeeId)
 	{
+		waitForFormLoader();
 		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".oxd-loading-spinner")));
 		wait.until(ExpectedConditions.visibilityOf(empId));
 		empId.click();

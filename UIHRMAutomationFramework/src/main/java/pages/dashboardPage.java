@@ -35,6 +35,7 @@ public class dashboardPage extends BasePage
 	
 	public String verifyDashBoard()
 	{
+		waitForFormLoader();
 		wait.until(ExpectedConditions.visibilityOf(dashboardPageText));
 		return dashboardPageText.getText();
 		
